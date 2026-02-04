@@ -1,4 +1,4 @@
-# Personal Finance Tracker
+  # VALUE INSIGHTS AND CONTROL (VIC)
 
 A **fully local** personal finance tracking mobile app built with React Native (Expo).
 
