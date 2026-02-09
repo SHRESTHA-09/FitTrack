@@ -1,5 +1,7 @@
 import { getDb, queueDbOperation } from '@/lib/db';
 
+// Note: 'transactions' terminology is used in database schema for compatibility,
+// but represents fitness activities (workouts, nutrition) in the UI
 export type TransactionType = 'income' | 'expense';
 
 export type Transaction = {

@@ -1,6 +1,6 @@
-  # VALUE INSIGHTS AND CONTROL (VIC)
+  # FITTRACK
 
-A **fully local** personal finance tracking mobile app built with React Native (Expo).
+A **fully local** fitness tracking mobile app built with React Native (Expo).
 
 ## Architecture
 
@@ -22,9 +22,9 @@ expenses/
 
 ## Features
 
-- 📊 **Transaction Tracking** - Record income and expenses locally
+- 📊 **Activity Tracking** - Record workouts and nutrition locally
 - ⏰ **Smart Reminders** - Local notifications with customizable alert types (notification or alarm)
-- 📈 **Analytics & Reports** - Visual charts for expense tracking
+- 📈 **Analytics & Reports** - Visual charts for fitness tracking
 - 💾 **100% Offline** - No internet required, all data stored locally
 - 📱 **Cross-Platform** - Works on iOS, Android, and Web
 
@@ -54,7 +54,7 @@ Then:
 ## Key Services
 
 All services are local-only:
-- `transactions.ts` - SQLite CRUD for transactions
+- `transactions.ts` - SQLite CRUD for activities (workouts, nutrition)
 - `reminders.ts` - SQLite + local notifications
 - `analytics.ts` - Local analytics calculations
 - `pdf.ts` - PDF export using expo-print

@@ -11,38 +11,34 @@ import { CommonStyles, AppColors, Spacing, BorderRadius, Shadows } from '@/const
 
 // Predefined categories
 const EXPENSE_CATEGORIES = [
-  '🍔 Food & Dining',
-  '🏠 Housing & Rent',
-  '🚗 Transportation',
-  '🛒 Groceries',
-  '💡 Utilities',
-  '🏥 Healthcare',
-  '🎬 Entertainment',
-  '👕 Shopping',
-  '✈️ Travel',
-  '📚 Education',
-  '💪 Fitness',
-  '🎁 Gifts',
-  '🔧 Maintenance',
-  '📱 Subscriptions',
-  '🐾 Pet Care',
-  '💼 Business',
-  '🏦 Insurance',
-  '💳 Debt Payment',
-  '📦 Other',
+  '🏃 Cardio',
+  '🏋️ Strength Training',
+  '🧘 Yoga',
+  '🚴 Cycling',
+  '🏊 Swimming',
+  '⚽ Sports',
+  '🤸 Flexibility',
+  '🥾 Hiking',
+  '🏃 Running',
+  '💪 CrossFit',
+  '🥊 Boxing',
+  '🎾 Tennis',
+  '⛷️ Winter Sports',
+  '🏄 Water Sports',
+  '🎯 Other Exercise',
 ];
 
 const INCOME_CATEGORIES = [
-  '💰 Salary',
-  '💼 Freelance',
-  '🏢 Business',
-  '📈 Investments',
-  '🎁 Bonus',
-  '🏆 Award',
-  '💵 Refund',
-  '🤝 Gift Received',
-  '🏠 Rental Income',
-  '💸 Other Income',
+  '🍎 Breakfast',
+  '🍱 Lunch',
+  '🍝 Dinner',
+  '🍪 Snacks',
+  '🥤 Beverages',
+  '🥗 Salad',
+  '🍖 Protein',
+  '🥦 Vegetables',
+  '🍞 Carbs',
+  '🍰 Dessert',
 ];
 
 type FormState = {
@@ -143,7 +139,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
         <View style={styles.headerRow}>
           <View>
             <ThemedText style={CommonStyles.pageTitle}>Dashboard</ThemedText>
-            <ThemedText style={styles.subtitle}>Your local-first expense overview</ThemedText>
+            <ThemedText style={styles.subtitle}>Your local-first fitness overview</ThemedText>
           </View>
           <Pressable style={styles.addButton} onPress={() => setModalVisible(true)}>
             <ThemedText style={styles.addButtonText}>+ Add</ThemedText>
@@ -154,34 +150,34 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
       {/* Stats Cards Row */}
       <View style={styles.statsRow}>
         <View style={[styles.statsCard, { flex: 1 }]}>
-          <ThemedText style={CommonStyles.statsLabel}>TOTAL INCOME</ThemedText>
+          <ThemedText style={CommonStyles.statsLabel}>WORKOUT TIME</ThemedText>
           <ThemedText style={[CommonStyles.statsValue, { color: AppColors.success }]}>
-            ₹{income.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {income.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })} min
           </ThemedText>
         </View>
 
         <View style={[styles.statsCard, { flex: 1 }]}>
-          <ThemedText style={CommonStyles.statsLabel}>TOTAL EXPENSE</ThemedText>
+          <ThemedText style={CommonStyles.statsLabel}>CALORIES</ThemedText>
           <ThemedText style={[CommonStyles.statsValue, { color: AppColors.danger }]}>
-            ₹{expenses.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {expenses.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })} kcal
           </ThemedText>
         </View>
       </View>
 
       {/* Balance Card */}
       <View style={styles.balanceCard}>
-        <ThemedText style={CommonStyles.statsLabel}>BALANCE</ThemedText>
+        <ThemedText style={CommonStyles.statsLabel}>NET CALORIES</ThemedText>
         <ThemedText style={[CommonStyles.statsValue, {
           color: balance >= 0 ? AppColors.success : AppColors.danger,
           fontSize: 32,
         }]}>
-          ₹{balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+          {balance >= 0 ? '+' : ''}{balance.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })} kcal
         </ThemedText>
       </View>
 
       {/* Top Categories Section */}
       <View style={CommonStyles.card}>
-        <ThemedText style={styles.sectionTitle}>Top Categories (last month)</ThemedText>
+        <ThemedText style={styles.sectionTitle}>Top Activities (last month)</ThemedText>
         
         {summary && summary.categoryBreakdown.length > 0 ? (
           <View style={styles.categoriesContainer}>
@@ -205,7 +201,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
         ) : (
           <View style={CommonStyles.emptyState}>
             <ThemedText style={CommonStyles.emptyStateText}>
-              No data yet. Add your first transaction to see analytics.
+              No data yet. Add your first activity to see analytics.
             </ThemedText>
           </View>
         )}
@@ -225,7 +221,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
             showsVerticalScrollIndicator={false}
           >
             <View style={CommonStyles.modalHeader}>
-              <ThemedText style={CommonStyles.modalTitle}>New Transaction</ThemedText>
+              <ThemedText style={CommonStyles.modalTitle}>New Activity</ThemedText>
               <Pressable onPress={() => setModalVisible(false)}>
                 <ThemedText style={styles.closeButton}>✕</ThemedText>
               </Pressable>
@@ -247,7 +243,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
                     onPress={() => setForm((f) => ({ ...f, type }))}
                   >
                     <ThemedText style={active ? styles.segmentTextActive : styles.segmentTextInactive}>
-                      {type === 'expense' ? 'Expense' : 'Income'}
+                      {type === 'expense' ? 'Workout' : 'Calories'}
                     </ThemedText>
                   </Pressable>
                 );
@@ -256,7 +252,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
 
             {/* Form Fields */}
             <View style={styles.formGroup}>
-              <ThemedText style={CommonStyles.label}>Amount *</ThemedText>
+              <ThemedText style={CommonStyles.label}>Value *</ThemedText>
               <TextInput
                 placeholder="0.00"
                 placeholderTextColor={AppColors.slate400}
@@ -324,7 +320,7 @@ export default function DashboardScreen() {  const insets = useSafeAreaInsets();
                 style={[CommonStyles.buttonPrimary, { flex: 1 }]}
                 onPress={() => void handleAddTransaction()}
               >
-                <ThemedText style={CommonStyles.buttonPrimaryText}>Save Transaction</ThemedText>
+                <ThemedText style={CommonStyles.buttonPrimaryText}>Log Activity</ThemedText>
               </Pressable>
             </View>
           </ScrollView>

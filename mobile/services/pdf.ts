@@ -51,10 +51,10 @@ export async function exportTransactionsPdf(
         </style>
       </head>
       <body>
-        <h1>Expense Report</h1>
+        <h1>Fitness Report</h1>
         <div>${dateRangeLabel}</div>
 
-        <h2>Transactions</h2>
+        <h2>Activities</h2>
         <table>
           <thead>
             <tr>
@@ -75,7 +75,7 @@ export async function exportTransactionsPdf(
 
     const { uri } = await Print.printToFileAsync({ html });
 
-    const fileName = options.fileName ?? `expenses-${Date.now()}.pdf`;
+    const fileName = options.fileName ?? `fitness-report-${Date.now()}.pdf`;
     const cacheDir = FileSystem.cacheDirectory ?? FileSystem.documentDirectory ?? '';
     const targetPath = `${cacheDir}${fileName}`;
 
@@ -86,7 +86,7 @@ export async function exportTransactionsPdf(
       if (isAvailable) {
         await Sharing.shareAsync(targetPath, {
           mimeType: 'application/pdf',
-          dialogTitle: 'Share expense report',
+          dialogTitle: 'Share fitness report',
         });
       }
     }
@@ -145,9 +145,9 @@ export async function exportAnalyticsPdf(
         <div>${dateRangeLabel}</div>
 
         <h2>Overview</h2>
-        <p>Total income: ${formatCurrency(analytics.totalIncome)}</p>
-        <p>Total expenses: ${formatCurrency(analytics.totalExpenses)}</p>
-        <p>Net balance: ${formatCurrency(analytics.netBalance)}</p>
+        <p>Total workout time: ${formatCurrency(analytics.totalIncome)} min</p>
+        <p>Total calories: ${formatCurrency(analytics.totalExpenses)} kcal</p>
+        <p>Net calories: ${formatCurrency(analytics.netBalance)} kcal</p>
 
         <h2>Top Categories</h2>
         <table>
@@ -167,8 +167,8 @@ export async function exportAnalyticsPdf(
           <thead>
             <tr>
               <th>Month</th>
-              <th>Income</th>
-              <th>Expenses</th>
+              <th>Workout Time</th>
+              <th>Calories</th>
             </tr>
           </thead>
           <tbody>
@@ -181,7 +181,7 @@ export async function exportAnalyticsPdf(
 
     const { uri } = await Print.printToFileAsync({ html });
 
-    const fileName = options.fileName ?? `analytics-${Date.now()}.pdf`;
+    const fileName = options.fileName ?? `fitness-analytics-${Date.now()}.pdf`;
     const cacheDir = FileSystem.cacheDirectory ?? FileSystem.documentDirectory ?? '';
     const targetPath = `${cacheDir}${fileName}`;
 
@@ -192,7 +192,7 @@ export async function exportAnalyticsPdf(
       if (isAvailable) {
         await Sharing.shareAsync(targetPath, {
           mimeType: 'application/pdf',
-          dialogTitle: 'Share analytics report',
+          dialogTitle: 'Share fitness analytics',
         });
       }
     }

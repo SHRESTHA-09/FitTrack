@@ -28,38 +28,34 @@ import { CommonStyles, AppColors, Spacing, BorderRadius, Shadows } from '@/const
 
 // Predefined categories
 const EXPENSE_CATEGORIES = [
-  '🍔 Food & Dining',
-  '🏠 Housing & Rent',
-  '🚗 Transportation',
-  '🛒 Groceries',
-  '💡 Utilities',
-  '🏥 Healthcare',
-  '🎬 Entertainment',
-  '👕 Shopping',
-  '✈️ Travel',
-  '📚 Education',
-  '💪 Fitness',
-  '🎁 Gifts',
-  '🔧 Maintenance',
-  '📱 Subscriptions',
-  '🐾 Pet Care',
-  '💼 Business',
-  '🏦 Insurance',
-  '💳 Debt Payment',
-  '📦 Other',
+  '🏃 Cardio',
+  '🏋️ Strength Training',
+  '🧘 Yoga',
+  '🚴 Cycling',
+  '🏊 Swimming',
+  '⚽ Sports',
+  '🤸 Flexibility',
+  '🥾 Hiking',
+  '🏃 Running',
+  '💪 CrossFit',
+  '🥊 Boxing',
+  '🎾 Tennis',
+  '⛷️ Winter Sports',
+  '🏄 Water Sports',
+  '🎯 Other Exercise',
 ];
 
 const INCOME_CATEGORIES = [
-  '💰 Salary',
-  '💼 Freelance',
-  '🏢 Business',
-  '📈 Investments',
-  '🎁 Bonus',
-  '🏆 Award',
-  '💵 Refund',
-  '🤝 Gift Received',
-  '🏠 Rental Income',
-  '💸 Other Income',
+  '🍎 Breakfast',
+  '🍱 Lunch',
+  '🍝 Dinner',
+  '🍪 Snacks',
+  '🥤 Beverages',
+  '🥗 Salad',
+  '🍖 Protein',
+  '🥦 Vegetables',
+  '🍞 Carbs',
+  '🍰 Dessert',
 ];
 
 type FormState = {
@@ -139,7 +135,7 @@ export default function TransactionsScreen() {
       setFilteredItems(data);
     } catch (e) {
       console.error(e);
-      Alert.alert('Error', 'Failed to load transactions from local storage.');
+      Alert.alert('Error', 'Failed to load activities from local storage.');
     } finally {
       setLoading(false);
     }
@@ -171,7 +167,7 @@ export default function TransactionsScreen() {
       });
     } catch (e) {
       console.error(e);
-      Alert.alert('Error', 'Failed to save transaction locally.');
+      Alert.alert('Error', 'Failed to save activity locally.');
     }
   }
 
@@ -186,8 +182,8 @@ export default function TransactionsScreen() {
 
   async function handleDelete(id: number) {
     Alert.alert(
-      'Delete Transaction',
-      'Are you sure you want to delete this transaction?',
+      'Delete Activity',
+      'Are you sure you want to delete this activity?',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -199,7 +195,7 @@ export default function TransactionsScreen() {
               setItems((prev) => prev.filter((t) => t.id !== id));
             } catch (e) {
               console.error(e);
-              Alert.alert('Error', 'Failed to delete transaction.');
+              Alert.alert('Error', 'Failed to delete activity.');
             }
           },
         },
@@ -230,10 +226,10 @@ export default function TransactionsScreen() {
       {/* Header */}
       <View style={[CommonStyles.pageHeader, { padding: Spacing.lg, paddingBottom: Spacing.sm }]}>
         <View style={styles.headerRow}>
-          <ThemedText style={CommonStyles.pageTitle}>Transactions</ThemedText>
+          <ThemedText style={CommonStyles.pageTitle}>Activities</ThemedText>
           <View style={styles.headerActions}>
-            <Pressable 
-              style={[styles.filterButton, hasActiveFilters && styles.filterButtonActive]} 
+            <Pressable
+              style={[styles.filterButton, hasActiveFilters && styles.filterButtonActive]}
               onPress={() => setShowFilters(!showFilters)}
             >
               <ThemedText style={[styles.filterButtonText, hasActiveFilters && styles.filterButtonTextActive]}>
@@ -249,8 +245,8 @@ export default function TransactionsScreen() {
 
       {/* Filters Section */}
       {showFilters && (
-        <ScrollView 
-          horizontal 
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
           style={styles.filtersContainer}
           contentContainerStyle={styles.filtersContent}
@@ -272,7 +268,7 @@ export default function TransactionsScreen() {
                     styles.filterChipText,
                     filters.type === type && styles.filterChipTextActive,
                   ]}>
-                    {type === 'all' ? 'All' : type === 'income' ? 'Income' : 'Expense'}
+                    {type === 'all' ? 'All' : type === 'income' ? 'Calories' : 'Workout'}
                   </ThemedText>
                 </Pressable>
               ))}
@@ -315,9 +311,9 @@ export default function TransactionsScreen() {
                     </ThemedText>
                   </Pressable>
                 ))}
-                </View>
-              </ScrollView>
-            </View>
+              </View>
+            </ScrollView>
+          </View>
 
           {/* Clear Filters Button */}
           {hasActiveFilters && (
@@ -331,21 +327,21 @@ export default function TransactionsScreen() {
       {/* Results Count */}
       <View style={styles.resultsBar}>
         <ThemedText style={styles.resultsText}>
-          Showing {filteredItems.length} of {items.length} transactions
+          Showing {filteredItems.length} of {items.length} activities
         </ThemedText>
       </View>
 
       {/* Transaction List */}
       {loading ? (
         <View style={CommonStyles.emptyState}>
-          <ThemedText style={CommonStyles.emptyStateText}>Loading transactions...</ThemedText>
+          <ThemedText style={CommonStyles.emptyStateText}>Loading activities...</ThemedText>
         </View>
       ) : filteredItems.length === 0 ? (
         <View style={CommonStyles.emptyState}>
           <ThemedText style={CommonStyles.emptyStateText}>
-            {items.length === 0 
-              ? 'No transactions yet. Add your first one to get started.'
-              : 'No transactions match your filters.'}
+            {items.length === 0
+              ? 'No activities yet. Add your first one to get started.'
+              : 'No activities match your filters.'}
           </ThemedText>
           {hasActiveFilters && items.length > 0 && (
             <Pressable style={styles.clearFiltersButtonEmpty} onPress={clearFilters}>
@@ -440,7 +436,7 @@ export default function TransactionsScreen() {
             showsVerticalScrollIndicator={false}
           >
             <View style={CommonStyles.modalHeader}>
-              <ThemedText style={CommonStyles.modalTitle}>New Transaction</ThemedText>
+              <ThemedText style={CommonStyles.modalTitle}>New Activity</ThemedText>
               <Pressable onPress={() => setModalVisible(false)}>
                 <ThemedText style={styles.closeButton}>✕</ThemedText>
               </Pressable>
@@ -462,7 +458,7 @@ export default function TransactionsScreen() {
                     onPress={() => setForm((f) => ({ ...f, type }))}
                   >
                     <ThemedText style={active ? styles.segmentTextActive : styles.segmentTextInactive}>
-                      {type === 'expense' ? 'Expense' : 'Income'}
+                      {type === 'expense' ? 'Workout' : 'Calories'}
                     </ThemedText>
                   </Pressable>
                 );
@@ -471,7 +467,7 @@ export default function TransactionsScreen() {
 
             {/* Form Fields */}
             <View style={styles.formGroup}>
-              <ThemedText style={CommonStyles.label}>Amount *</ThemedText>
+              <ThemedText style={CommonStyles.label}>Value *</ThemedText>
               <TextInput
                 placeholder="0.00"
                 placeholderTextColor={AppColors.slate400}
@@ -571,7 +567,7 @@ export default function TransactionsScreen() {
                 style={[CommonStyles.buttonPrimary, { flex: 1 }]}
                 onPress={() => void handleAdd()}
               >
-                <ThemedText style={CommonStyles.buttonPrimaryText}>Save Transaction</ThemedText>
+                <ThemedText style={CommonStyles.buttonPrimaryText}>Log Activity</ThemedText>
               </Pressable>
             </View>
           </ScrollView>

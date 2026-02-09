@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "VIC",
+    "name": "FitTrack",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,18 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "bundleIdentifier": "com.vic.reminders",
+      "bundleIdentifier": "com.fittrack.reminders",
       "buildNumber": "1.0.0",
       "supportsTablet": true,
       "infoPlist": {
         "UIBackgroundModes": [
           "remote-notification"
         ],
-        "NSUserNotificationsUsageDescription": "VIC needs notification access to send you reminders and alarms."
+        "NSUserNotificationsUsageDescription": "FitTrack needs notification access to send you reminders and alarms."
       }
     },
     "android": {
-      "package": "com.vic.reminders",
+      "package": "com.fittrack.reminders",
       "versionCode": 1,
       "permissions": [
         "NOTIFICATIONS",
